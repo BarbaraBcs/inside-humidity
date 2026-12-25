@@ -5,8 +5,8 @@ from pydantic import BaseModel, Field
 
 class HumidityRequest(BaseModel):
     deviceId: str = Field(min_length=1)
-    type: str = "humidity"
-    location: str = "inside"
-    value: float = Field(ge=0, le=100)
-    unit: str = "%"
+    type: str
+    location: str
+    value: float = Field(ge=0, le=100, allow_inf_nan=False)
+    unit: str
     timestamp: datetime
